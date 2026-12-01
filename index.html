@@ -242,15 +242,16 @@ footer small { display: block; width: 100%; margin-top: 20px; font-family: var(-
         <h3>FEA of an HTS Tape in Tension and Torsion</h3>
         <p class="meta">Chiesa Lab · Summer 2026 · Ansys APDL, MATLAB</p>
         <ul>
-          <li>Built a layered solid-shell model (Cu / Ag / REBCO / Hastelloy / Cu) of one REBCO tape sample.</li>
-          <li>Validated it in tension: REBCO strain matched measured data within 0.2%.</li>
-          <li>Swept seven twist pitches (90–200 mm); edge strain matched analytical theory within 3.1–8.5%.</li>
-          <li>Fit an Ekin + Weibull model to predict critical current, giving I<sub>c</sub>/I<sub>c0</sub> = 0.73 at 90 mm pitch.</li>
+          <li>Built a layered solid-shell model of a REBCO tape sample.</li>
+          <li>Modeled strain behavior of the tape in tension and torsion.</li>
+          <li>REBCO-layer strain in the tension model matched experimental data within 0.2 percentage points. The resulting stress showed a 13–16% gap, traced to a generic (non-datasheet) Hastelloy modulus.</li>
+          <li>Swept seven twist pitches (90–200 mm) and found that edge strain matched analytical theory within 3.1–8.5%.</li>
+          <li>Fit an Ekin + Weibull model to predict critical current, showing a 27% reduction in I<sub>c</sub> at 90 mm pitch.</li>
         </ul>
         <h4>Challenges</h4>
         <ul>
           <li>No experimental torsion data exists for this tape.</li>
-          <li>Generic Hastelloy properties left a 13–16% stress gap in tension.</li>
+          <li>The tension dataset has only five points, with only one point after I<sub>c</sub> begins to degrade, limiting fit accuracy.</li>
         </ul>
         <h4>Lessons learned</h4>
         <ul>
@@ -258,9 +259,11 @@ footer small { display: block; width: 100%; margin-top: 20px; font-family: var(-
         </ul>
       </div>
       <div class="pics">
-        <div class="pic fit full"><img src="img/fea-pitch-sweep.png" alt="REBCO axial strain across the tape width for seven twist pitches" loading="lazy"></div>
-        <div class="pic fit"><img src="img/fea-tension-validation.png" alt="FEA vs measured stress-strain in tension" loading="lazy"></div>
-        <div class="pic fit"><img src="img/fea-ic-strain.png" alt="Normalized critical current vs axial strain" loading="lazy"></div>
+        <div class="pic fit"><img src="img/fea-tension-validation.png" alt="Tension: FEA vs experimental stress-strain" loading="lazy"></div>
+        <div class="pic fit"><img src="img/fea-ic-strain.png" alt="Tension: normalized critical current vs axial strain, measured points with an Ekin + Weibull fit, dropping sharply past 0.256% strain" loading="lazy"></div>
+        <div class="pic fit"><img src="img/fea-pitch-sweep.png" alt="Torsion: REBCO axial strain across the tape width for seven twist pitches" loading="lazy"></div>
+        <div class="pic fit"><img src="img/fea-ic-torsion.png" alt="Torsion: predicted normalized critical current vs twist pitch, falling from about 1.0 at 200 mm to about 0.73 at 90 mm" loading="lazy"></div>
+        <p class="caption">Top: tension validation and critical current vs. strain. Bottom: torsion strain profiles and predicted critical current vs. twist pitch.</p>
       </div>
     </article>
 
